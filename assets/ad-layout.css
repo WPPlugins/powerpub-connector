@@ -1,0 +1,16 @@
+/* Only PowerPub's own article-side rail; never alter a theme's global layout. */
+.pp-connector-ad-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+.pp-connector-ad-body,
+.pp-connector-ad-sidebar { min-width: 0; }
+.pp-connector-ad-sidebar:has(> [data-pp-slot][hidden]) { display: none; }
+.pp-connector-ad-layout .pp-ad-image { max-width: 100%; height: auto; }
+@media (min-width: 960px) {
+  .pp-connector-ad-layout:has(> .pp-connector-ad-sidebar > [data-pp-slot]:not([hidden])) {
+    grid-template-columns: minmax(0, 1fr) minmax(180px, 28%);
+  }
+}
